@@ -16,8 +16,8 @@
     <p>Go to the next page. Every visible number should be in the center of its slide.</p>
     <button id="next">Next page</button>
     <div id="sliders"></div>
-    <script src="https://cdn.jsdelivr.net/npm/swiper@14.5.0/swiper-bundle.js"></script>
     <script>
+      import('https://cdn.jsdelivr.net/npm/swiper@14.5.0/swiper-bundle.mjs').then(({ default: Swiper }) => {
       const cases = {
         'slidesPerView: 3, slidesPerGroup: 3': { slidesPerView: 3, slidesPerGroup: 3 },
         'slidesPerView: 4, slidesPerGroup: 2': { slidesPerView: 4, slidesPerGroup: 2 },
@@ -30,6 +30,7 @@
         return new Swiper('#sliders > .swiper:last-child', { parallax: true, ...params });
       });
       document.querySelector('#next').addEventListener('click', () => swipers.forEach((swiper) => swiper.slideNext()));
+      });
     </script>
   </body>
 </html>
