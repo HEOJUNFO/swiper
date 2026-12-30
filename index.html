@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Swiper 14.5.0: parallax with slidesPerGroup</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="./node_modules/swiper/swiper-bundle.css" />
+    <style>
+      body { font: 16px system-ui, sans-serif; margin: 16px; }
+      .swiper { height: 140px; margin-bottom: 24px; }
+      .swiper-slide { display: flex; align-items: center; justify-content: center; box-sizing: border-box; border: 1px solid #fff; background: #1e3a8a; }
+      .swiper-slide b { padding: 4px 10px; font-size: 24px; background: #f59e0b; }
+    </style>
+  </head>
+  <body>
+    <p>Go to the next page. Every visible number should be in the center of its slide.</p>
+    <button id="next">Next page</button>
+    <div id="sliders"></div>
+    <script type="module">
+      import Swiper from 'swiper/bundle';
+
+      const cases = {
+        'slidesPerView: 3, slidesPerGroup: 3': { slidesPerView: 3, slidesPerGroup: 3 },
+        'slidesPerView: 4, slidesPerGroup: 2': { slidesPerView: 4, slidesPerGroup: 2 },
+        'slidesPerView: 3, slidesPerGroup: 3, centeredSlides': { slidesPerView: 3, slidesPerGroup: 3, centeredSlides: true },
+        'slidesPerView: 3, slidesPerGroup: 3, cssMode': { slidesPerView: 3, slidesPerGroup: 3, cssMode: true },
+      };
+      const slides = Array.from({ length: 12 }, (_, i) => `<div class="swiper-slide"><b data-swiper-parallax="-60">${i + 1}</b></div>`).join('');
+      const swipers = Object.entries(cases).map(([name, params]) => {
+        document.querySelector('#sliders').insertAdjacentHTML('beforeend', `<p>${name}</p><div class="swiper"><div class="swiper-wrapper">${slides}</div></div>`);
+        return new Swiper('#sliders > .swiper:last-child', { parallax: true, ...params });
+      });
+      document.querySelector('#next').addEventListener('click', () => swipers.forEach((swiper) => swiper.slideNext()));
+    </script>
+  </body>
+</html>

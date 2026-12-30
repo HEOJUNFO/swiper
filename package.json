@@ -1,0 +1,7 @@
+{
+  "name": "swiper-parallax-slides-per-group",
+  "private": true,
+  "scripts": { "start": "vite" },
+  "dependencies": { "swiper": "14.5.0" },
+  "devDependencies": { "vite": "^7.0.0" }
+}
